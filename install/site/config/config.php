@@ -35,7 +35,7 @@ return [
 
     // define Kirby's login mode, e.g. allow login by mailed access-code:
     // 'auth' => [
-    //     'methods' => ['code','password']
+    //    'methods' => ['webauthn','password','code']
     // ],
     // 'auth.challenge.email.from' => 'webmaster@domain.net',
 
