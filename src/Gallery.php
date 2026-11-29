@@ -41,7 +41,7 @@ class Gallery
         $path = fixPath($options['path'] ?? '');
         if (!$path) { // no path means all images in page folder
             $path = "~page/";
-        } elseif (str_starts_with($path, '~')) {
+        } elseif (!str_starts_with($path, '~')) {
             $path = "~page/$path";
         }
 
@@ -82,7 +82,7 @@ EOT;
         if (($options['thumbCaptions'] ?? false) === '') {
             $thumbCaption = "\n<div class='pfy-gallery-thumb-caption'></div>";
         } elseif ($options['thumbCaptions'] ?? false) {
-            $caption = htmlspecialchars($caption, ENT_QUOTES, 'UTF-8');
+        // $caption = htmlspecialchars($caption, ENT_QUOTES, 'UTF-8');
             $thumbCaption = "\n<div class='pfy-gallery-thumb-caption'>$caption</div>";
         }
 
@@ -152,9 +152,6 @@ EOT;
      */
     private static function getImages(string $path, string $captionFilename = ''): array
     {
-        if (str_starts_with($path, '~')) {
-            $path = "~page/$path";
-        }
         $images = [];
         $imageTypes = explode(',', PFY_GALLERY_IMAGE_TYPES);
 
