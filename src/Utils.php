@@ -1263,6 +1263,7 @@ EOT;
             PageFactory::$config = OPTIONS_DEFAULTS;
         }
         PageFactory::$lazyLoading =  $optionsFromConfigFile['lazyLoading'] ?? true;
+        PageFactory::$sectionWrapperClass =  ($optionsFromConfigFile['sectionWrapperClass'] ?? false) ? ' '.$optionsFromConfigFile['sectionWrapperClass'] : '';
 
 
         // add values from site/site.txt:
