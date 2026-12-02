@@ -57,6 +57,10 @@ class SiteSearch
 	protected static int $instanceCount = 0;
 
 	protected array $options;
+    private const SITESEARCH_ICON = '<svg class="pfy-sitesearch-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+    . '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>'
+    . '<line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
 
     /**
      * @param array $options
@@ -423,8 +427,9 @@ class SiteSearch
      */
     protected static function icon(): string
 	{
-		return '<svg class="pfy-sitesearch-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
-			. '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>'
-			. '<line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+        return self::SITESEARCH_ICON;
+//		return '<svg class="pfy-sitesearch-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+//			. '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>'
+//			. '<line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 	} // icon
 } // SiteSearch

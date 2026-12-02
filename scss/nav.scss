@@ -57,7 +57,7 @@
 --pfy-mobile-nav-txt-size:
 
  // Site-Search:
---pfy-sitesearch-field-text-color: 
+--pfy-sitesearch-field-text-color:
 --pfy-sitesearch-field-bg-color:
 --pfy-sitesearch-results-link-color:
 --pfy-sitesearch-results-text-color:
@@ -76,7 +76,7 @@ $base-col1: var(--nav-base-color1);
 $base-col2: var(--nav-base-color2);
 
  // Text:
-$nav-txt-size:        var(--pfy-nav-txt-size, 1rem);
+$nav-txt-size:        var(--pfy-nav-txt-size, 1em);
 $txt-color:           var(--pfy-nav-txt-color, currentColor);
 $sub-txt-color:       var(--pfy-nav-sub-txt-color, #{$txt-color});
 $active-txt-color:    var(--pfy-nav-active-txt-color, #{$txt-color});
@@ -100,7 +100,7 @@ $elem-height:         var(--pfy-nav-elem-height, 2em);
 $line-height:         var(--pfy-nav-line-height, 1.2em);
 $sub-width:           var(--pfy-nav-top-sub-width, 10em);
 $horizontal-padding:  var(--pfy-nav-horizontal-padding, 0.5em);
-$col-gap:             var(--pfy-nav-horizontal-col-gap, 1em);
+$col-gap:             var(--pfy-nav-horizontal-col-gap, 0.3em);
 $animation-duration:  var(--pfy-nav-animation-duration, 0.3s);
 $arrow-size:          var(--pfy-nav-arrow-size, 1.35em);
 
@@ -172,7 +172,8 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
     color: inherit;
     text-align: left;
     text-decoration: none;
-    padding-block: calc((#{$elem-height} - #{$line-height}) / 2);
+    padding-top: calc((#{$elem-height} - #{$line-height}) / 2);
+    padding-bottom: calc((#{$elem-height} - #{$line-height}) / 2);
     padding-left: var(--pfy-nav-indent);
     padding-right: 0.5em;
     border: none;
@@ -366,7 +367,7 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
     > .pfy-nav-toggle {
       display: flex;
       align-items: center;
-      gap: 0.25em;
+      gap: 0;
       .pfy-nav-arrow {
         order: 1;
         svg {
@@ -453,15 +454,22 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
  // === SiteSearch ======================================
 
 .pfy-sitesearch-wrapper {
-  .pfy-sitesearch-toggle {
-    margin-top: calc((var(--pfy-nav-elem-height, 2em) - 1.2em - 3px) / 2);
+  button.pfy-sitesearch-toggle {
+    font-size: inherit;
+    margin-top: 0;
     display:inline-flex;
+    line-height: $line-height;
     align-items:center;
     background:none;
     border:0;
     padding:.25em;
+    padding-top: calc((var(--pfy-nav-elem-height, 2em) - var(--pfy-nav-line-height, 1em)) / 2);
     cursor:pointer;
     color:inherit;
+    svg.pfy-sitesearch-icon {
+      width: 1em;
+      height: 1em;
+    }
   }
   .pfy-sitesearch-form {
     position:relative;
