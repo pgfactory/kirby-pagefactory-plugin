@@ -40,7 +40,7 @@ class PfyNav {
   };
 
   static ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" width="1.2em" height="1.2em" focusable="false">' +
-    '<path d="M15 12L9 6V18L15 12Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>' +
+    '<path d="M15 12L9 6V18L15 12Z" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>' +
     '</svg>';
 
   static instances = [];

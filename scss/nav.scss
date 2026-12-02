@@ -103,6 +103,7 @@ $horizontal-padding:  var(--pfy-nav-horizontal-padding, 0.5em);
 $col-gap:             var(--pfy-nav-horizontal-col-gap, 0.3em);
 $animation-duration:  var(--pfy-nav-animation-duration, 0.3s);
 $arrow-size:          var(--pfy-nav-arrow-size, 1.35em);
+$primary-arrow-size:  var(--pfy-nav-primary-arrow-size, $arrow-size);
 
  // Side Markers:
 $side-marker-width:   var(--pfy-nav-side-marker-width, 3px);
@@ -142,6 +143,20 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
 
 .pfy-small-screen .pfy-top-nav-placeholder {
   display: none;
+}
+
+.pfy-nav-wrapper.pfy-nav-primary {
+  .pfy-nav-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $primary-arrow-size;
+    svg {
+      width: $primary-arrow-size;
+      height: $primary-arrow-size;
+      transition: transform $animation-duration;
+    }
+  }
 }
 
 
@@ -194,9 +209,11 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
     align-items: center;
     justify-content: center;
     width: $arrow-size;
+    position: relative;
     svg {
-      width: $arrow-size;
-      height: $arrow-size;
+      position: absolute;
+       width: $arrow-size;
+       height: $arrow-size;
       transition: transform $animation-duration;
     }
   }
@@ -278,11 +295,6 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
     color: $curr-txt-color;
     background: $curr-bg-color;
   }
-  a:hover,
-  .pfy-nav-toggle:hover {
-    color: $hover-txt-color;
-    background: $hover-bg-color;
-  }
 } // colors
 
 
@@ -329,9 +341,6 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
   }
   .pfy-nav-surrogate {
     display: block;
-  }
-  .pfy-nav-toggle:hover .pfy-nav-arrow svg {
-    scale: 1.15;
   }
 } // vertical
 
@@ -535,7 +544,6 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
   }
 }
 
-//#pfy.pfy-small-screen #pfy-sitesearch-results a {
 #pfy #pfy-sitesearch-results {
   a {
     color: var(--pfy-sitesearch-results-link-color, initial);
@@ -546,9 +554,9 @@ $mobile-nav-text-size: var(--pfy-mobile-nav-txt-size, 5vw);
   }
 }
 
-// non-popover mode: field shown right away, without the popover box
-//   - fieldType 'input' (.pfy-sitesearch--inline), any screen size
-//   - mobile nav (small-screen): nav.js moves the widget to the top of the nav
+ // non-popover mode: field shown right away, without the popover box
+ //   - fieldType 'input' (.pfy-sitesearch--inline), any screen size
+ //   - mobile nav (small-screen): nav.js moves the widget to the top of the nav
 .pfy-sitesearch-wrapper.pfy-sitesearch--inline,
 .pfy-nav-mobile .pfy-sitesearch-wrapper {
   .pfy-sitesearch-toggle {
