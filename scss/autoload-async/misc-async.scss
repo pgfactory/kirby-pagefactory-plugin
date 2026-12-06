@@ -51,7 +51,7 @@
 
 // === Copy-button =======================
 // requires initCopyButton() in helper.js
-.pfy-has-copy-btn {
+.pfy-apply-copy-btn {
   position: relative;
 }
 .pfy-copy-btn.pfy-button {
@@ -68,7 +68,7 @@
   justify-content: center;
   align-items: center;
   opacity: 0.3;
-  @at-root .pfy-has-copy-btn:hover .pfy-copy-btn.pfy-button {
+  @at-root .pfy-apply-copy-btn:hover .pfy-copy-btn.pfy-button {
     opacity: 0.4;
     &:hover {
       opacity: 1;

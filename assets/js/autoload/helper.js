@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initCopyButton();
   adaptToWidth();
   scrollAnchorIntoView();
-  initBusySpinner();
 });
 
 window.addEventListener('resize', function() {
@@ -169,9 +168,12 @@ function translateVar(transvarDef) {
 
 
  // === copy content button ==============================
- // targets for copy button are identified by class .pfy-has-copy-btn.
+ // targets for copy button are identified by class .pfy-apply-copy-btn.
 function initCopyButton() {
-  const copyBtnElems = document.querySelectorAll('.pfy-has-copy-btn');
+  domForOne('.pfy-has-copy-btn', el => {
+    alert('Legacy Warning: class "pfy-has-copy-btn" has been replaced by ".pfy-apply-copy-btn"');
+  })
+  const copyBtnElems = document.querySelectorAll('.pfy-apply-copy-btn');
   if (!copyBtnElems.length) {
     return; // no copy buttons found
   }
@@ -185,38 +187,27 @@ function initCopyButton() {
     btnDiv.innerHTML = '<div>⎘</div>';
     btnDiv.classList.add('pfy-copy-btn','pfy-button');
 
-    // wrap target in DIV.pfy-has-copy-btn
+    // wrap target in DIV.pfy-apply-copy-btn
     const parentEl = targetEl.parentElement;
-    targetEl.classList.remove('pfy-has-copy-btn');
+    targetEl.classList.remove('pfy-apply-copy-btn');
     targetEl.classList.add('pfy-copy-container');
     const html = targetEl.outerHTML;
-    targetEl.outerHTML = '<div class="pfy-has-copy-btn pfy-has-copy-btn-'+inx+'">'+html+'</div>';
+    targetEl.outerHTML = '<div class="pfy-apply-copy-btn pfy-apply-copy-btn-'+inx+'">'+html+'</div>';
 
     // append button to wrapper:
-    const wrapper = parentEl.querySelector('.pfy-has-copy-btn-' + inx);
+    const wrapper = parentEl.querySelector('.pfy-apply-copy-btn-' + inx);
     wrapper.appendChild(btnDiv);
   });
 
  // set up event handler for copy buttons:
-  const copyButtons = document.querySelectorAll('.pfy-copy-btn');
-  if (copyButtons) {
-    // loop over copy buttons:
-    copyButtons.forEach(function (btnEl) {
-      btnEl.addEventListener('click', function (e) {
-        const containerEl = this.parentElement.querySelector('.pfy-copy-container');
-        // get content:
-        let  txt = containerEl.value;
-        if (typeof txt === 'undefined') {
-          txt = containerEl.innerText;
-        }
-        // if content not empty, copy it to clipboard:
-        if (txt) {
-          txt = txt.replace(/^\n+|\n+$/g, '');
-          copyToClipboard(txt, containerEl);
-        }
-      });
+  pfyHandleEvent('.pfy-apply-copy-btn', (ev) => {
+    console.debug(ev.target);
+    domForOne(ev.target, '^.pfy-apply-copy-btn .pfy-copy-container', el => {
+      let txt = el.innerHTML;
+      txt = txt.replace(/<[^>]*>?/gm, '').trim();
+      copyToClipboard(txt, el);
     });
-  }
+  });
 
  // copy to clipboard
   async function copyToClipboard(str, textareaEl) {
@@ -226,7 +217,7 @@ function initCopyButton() {
       console.debug(`Copied to clipboard: "${str}"`);
 
       // flash the element for user feedback:
-      const container = textareaEl.closest('.pfy-has-copy-btn');
+      const container = textareaEl.closest('.pfy-apply-copy-btn');
       container.classList.add('pfy-flash-copied');
       setTimeout(function() {
         container.classList.remove('pfy-flash-copied');
@@ -310,32 +301,41 @@ function scrollAnchorIntoView() {
 
 } // scrollAnchorIntoView
 
+const BUSY_SPINNER_GIF = hostAssetUrl + '/media/plugins/pgfactory/pagefactory/icons/spinner.gif';
+const BUSY_SPINNER_ID = 'pfy-busy-spinner-overlay';
+
 function showBusySpinner() {
-  const spinnerOverlay = document.querySelector('.pfy-spinner-overlay');
-  if (!spinnerOverlay) return;
-  spinnerOverlay.style.display = 'block';
-  document.body.dataset.overflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden';
-  console.debug('spinnerOverlay activated');
+  if (document.getElementById(BUSY_SPINNER_ID)) {
+    return; // already visible
+  }
+
+  const overlay = document.createElement('div');
+  overlay.id = BUSY_SPINNER_ID;
+  Object.assign(overlay.style, {
+    position: 'fixed',
+    top: '0',
+    left: '0',
+    width: '100%',
+    height: '100%',
+    background: 'rgba(0, 0, 0, 0.5)',   // darkened background
+    display: 'flex',
+    alignItems: 'center',               // vertical centering
+    justifyContent: 'center',           // horizontal centering
+    zIndex: '99999',
+  });
+
+  const img = document.createElement('img');
+  img.src = BUSY_SPINNER_GIF;
+  img.alt = 'Loading…';
+
+  overlay.appendChild(img);
+  document.body.appendChild(overlay);
 } // showBusySpinner
 
 
 function hideBusySpinner() {
-  const spinnerOverlay = document.querySelector('.pfy-spinner-overlay');
-  if (!spinnerOverlay) return;
-  spinnerOverlay.style.display = 'none';
-  document.body.style.overflow = document.body.dataset.overflow;
-  document.body.removeAttribute('data-overflow');
-  console.debug('spinnerOverlay deactivated');
+  document.getElementById(BUSY_SPINNER_ID)?.remove();
 } // hideBusySpinner
-
-
-function initBusySpinner() {
-  const spinnerImg = document.querySelector('.pfy-spinner-overlay img');
-  if (!spinnerImg) return;
-  const url = spinnerImg.dataset.src;
-  spinnerImg.setAttribute('src', url);
-} // initBusySpinner
 
 
 function removeUrlQueryParam(url, paramToRemove) {

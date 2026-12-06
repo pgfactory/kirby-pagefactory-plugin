@@ -348,17 +348,6 @@ class Utils
 
     /**
      * @return string
-     */
-    public static function renderBusySpinner()
-    {
-        $url = PFY_KIRBY_ASSETS_BASE_URL . 'media/plugins/pgfactory/pagefactory/icons/spinner.gif';
-        $src = PFY_IMG_PLACEHOLDER;
-        return "<div class='pfy-spinner-overlay' style='display:none'><img src='$src' data-src='$url' alt='busy spinner'></div>";
-    } // renderBusySpinner
-
-
-    /**
-     * @return string
      * @throws Exception
      */
     public static function renderSmallScreenHeader(): string
@@ -983,6 +972,10 @@ EOT;
             }
         }
 
+        if (str_starts_with($stack[0], 'http')) {
+            $stack[0] .= '/';
+        }
+
         // 4. Reconstruct
         $result = implode('/', $stack);
 
@@ -1005,32 +998,29 @@ EOT;
      * - '~/assets/css/main.css' -> Global asset URL
      * - '~/' -> Webroot URL
      */
-    public static function resolveUrl(string $path, bool $forAssets = false): string {
+    public static function resolveUrl(string $path, bool $includeDomain = false): string
+    {
+        $prefix = $includeDomain ? PFY_APP_BASE_URL : '';
+        $url = $path;
         // 1. Handle '~page/' syntax
         if (strpos($path, '~page/') === 0) {
             $filename = str_replace('~page/', '', $path);
             // Returns the file URL if found, otherwise falls back to page URL
             if ($file = pfyPage()->file($filename)) {
-                return $file->url();
+                $url = $file->url();
+            } else {
+                $url = pfyPage()->url() . '/' . $filename;
             }
-            return pfyPage()->url() . '/' . $filename;
         }
 
         // 2. Handle '~/' syntax (App Root / Assets)
         if (strpos($path, '~/') === 0) {
-            $cleanPath = ltrim(str_replace('~/', '', $path), '/');
-
-            // If it's an asset, use asset() helper for robustness
-            if ($forAssets || strpos($cleanPath, 'assets/') === 0) {
-                return asset($cleanPath)->url();
-            }
-
-            // Otherwise, return a URL relative to the Kirby root
-            return url($cleanPath);
+            $url = ltrim(str_replace('~/', '', $path), '/');
         }
+        $url = Utils::normalizePath($prefix . $url);
 
         // 3. Return as-is if no special syntax is found
-        return $path;
+        return $url;
     } // resolveUrl
 
 

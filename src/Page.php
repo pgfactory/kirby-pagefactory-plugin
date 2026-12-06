@@ -480,12 +480,9 @@ EOT;
 
         $jsFilesInjection = Assets::renderJsLoadingCode();
 
-        $busySpinner = Utils::renderBusySpinner();
-
         // now assemble final output for body end injection:
         $html = <<<EOT
 
-$busySpinner
 $jsInjection
 $jsFilesInjection
 $jsReadyInjection
