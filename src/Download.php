@@ -88,11 +88,24 @@ class Download
             }
             $files = getDirDeep($permittedPath, assoc: true);
             if (in_array(basename($file), array_keys($files))) {
+                // specific file or folder:
                 $file = $permittedPath . $file;
                 if (is_dir($file)) {
                     self::zipFolder($file, $file . '.zip');
                 }
                 Download::initiateDownload($file, $downloadPermission);
+            } else {
+                // download entire folder as zip:
+                $folders = getDirDeep($permittedPath, onlyDir: true, assoc: true);
+                if (in_array(basename($file), array_keys($folders))) {
+                    $folderPath = $permittedPath . $file;
+                    if (is_dir($folderPath)) {
+                        $parentFolder = basename($permittedPath);
+                        $zipFile = Utils::resolvePath(PFY_PROTECTED_DOWNLOAD_PATH . "$parentFolder/$file.zip");
+                        self::zipFolder($folderPath, $zipFile);
+                    }
+                    Download::initiateDownload($zipFile, $downloadPermission);
+                }
             }
         }
     } // handler
