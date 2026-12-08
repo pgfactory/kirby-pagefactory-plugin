@@ -1592,7 +1592,7 @@ function preparePath(string $path0, $accessRights = false): void
     // make folder(s) if necessary:
     $path = dirname($path0.'x');
     if (!file_exists($path)) {
-        $accessRights1 = $accessRights ? $accessRights : PFY_MKDIR_MASK;
+        $accessRights1 = $accessRights ?: PFY_MKDIR_MASK;
         try {
             mkdir($path, $accessRights1, true);
         } catch (Exception $e) {
