@@ -64,12 +64,14 @@ EOT;
         $words = explode(' ', $lorem);
         $nWords = sizeof($words);
         $max = min($nWords, $max);
-        $n = $max - $min;
+        $min = min($min, $max);
 
         if ($random) {
             shuffle($words);
         }
-        $words = array_slice($words, $min, $n);
+        // number of words to render: random between min and max, or a fixed count:
+        $n = ($random && $min) ? rand($min, $max) : $max;
+        $words = array_slice($words, 0, $n);
         $lorem = implode(' ', $words);
     }
 
