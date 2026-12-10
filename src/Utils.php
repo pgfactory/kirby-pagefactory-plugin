@@ -1237,6 +1237,12 @@ EOT;
         }
         preparePath(PageFactory::$dataPath);
         preparePath(PageFactory::$customConfigPath);
+
+        // let DataManager resolve '~data/' and '~config/' to the same (mode dependent) folders:
+        if (class_exists(\PgFactory\DataManager\Path::class)) {
+            \PgFactory\DataManager\Path::setSpecifier('~data/', PageFactory::$dataPath);
+            \PgFactory\DataManager\Path::setSpecifier('~config/', PageFactory::$customConfigPath);
+        }
     } // prepareDataPaths
 
 
