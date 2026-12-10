@@ -68,7 +68,8 @@ class DataStore extends DataManager
 
     /**
      * Constructor: makes data available
-     * @param string $file
+     * @param string|array $source path to the data file, or an array of DataManager
+     *     options (e.g. a union of several sources given as 'sources' => [...])
      * @param array $options :
      *     'includeMeta'
      *     'readWriteMode'
@@ -82,10 +83,15 @@ class DataStore extends DataManager
      *     'keepDataDuration'
      * @throws \Exception
      */
-    public function __construct(string $file, array $options = [])
+    public function __construct(string|array $source, array $options = [])
     {
-        $options['source'] = $file;
-        parent::__construct($options);
+        if (is_array($source)) {
+            // options array for DataManager (e.g. union of several sources via 'sources'):
+            parent::__construct(array_merge($source, $options));
+        } else {
+            $options['source'] = $source;
+            parent::__construct($options);
+        }
 
     } // __construct
 
@@ -122,16 +128,14 @@ class DataStore extends DataManager
     public function addRec(array $rec, bool $flush = true, $recKeyToUse = false): bool
     {
         if ($recKeyToUse) {
-            $data = $this->data(true);
-            if (isset($data[$recKeyToUse])) {
-                parent::update($recKeyToUse, $rec);
-                return true;
-            }
+            // existing record: merge-update; new record: insert with the given key
+            // (with a union, $recKeyToUse should be the full key '<source name>:<key>'):
+            $this->lastCreatedRecKey = parent::addOrUpdate((string)$recKeyToUse, $rec);
+            return true;
         }
-        parent::addOrUpdate($recKeyToUse, $rec);
-//        parent::add($rec);
+        // no key: insert with generated key; refused as duplicate => null:
         $this->lastCreatedRecKey = parent::add($rec);
-        return (bool) $this->lastCreatedRecKey;
+        return (bool)$this->lastCreatedRecKey;
 //        if ($recKeyToUse) {
 //            if ($this->obfuscateRecKeys) {
 //                $recKey = $this->deObfuscateRecKey($recKeyToUse);
@@ -190,6 +194,39 @@ class DataStore extends DataManager
         parent::delete($key);
         return $this;
     } // deleteRec
+
+
+    /**
+     * Invalidate this class's own data cache when the datasource is modified
+     * (the parent invalidates its records cache); this keeps the old behaviour
+     * where ->data() always reflects preceding writes on the same instance.
+     * @param callable $fn
+     * @return mixed
+     */
+    protected function write(callable $fn): mixed
+    {
+        $this->data = null;
+        $this->dataWithMeta = null;
+        return parent::write($fn);
+    } // write
+
+
+    /**
+     * @param array $data
+     * @param bool $flush
+     * @return object|$this
+     * @throws \Exception
+     */
+//    public function write(array $data, bool $flush = true): object
+//    {
+//        $this->convertToInternalFormat($data);
+//
+//        if ($flush) {
+//            $this->flush();
+//        }
+//        $this->nRows = sizeof($this->data);
+//        return $this;
+//    } // write
 
 
     public function getElementKeys(bool $includeMeta = false): array
