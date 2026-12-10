@@ -551,6 +551,12 @@ EOT;
      */
     private static function checkInstallation(): void
     {
+        // DataStore is based on the DataManager plugin, expected in site/plugins/ next to PageFactory:
+        if (!class_exists(\PgFactory\DataManager\DataManager::class)) {
+            exit('Fatal error: PageFactory requires the DataManager plugin '
+                . '(https://github.com/pgfactory/kirby-datamanager) in site/plugins/');
+        }
+
         // check presence of .htaccess file in app root, depending on presence of app-base-offset:
         $htaccessFile = PFY_KIRBY_BASE_PATH . '.htaccess';
         $htaccessDisabledFile = PFY_KIRBY_BASE_PATH . '#.htaccess';
