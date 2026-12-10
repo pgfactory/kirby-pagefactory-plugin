@@ -133,6 +133,7 @@ class PageFactory
 
         self::$dev = Utils::determineDevState();
         self::$productionMode = !self::$dev;
+        \PgFactory\MarkdownPlus\Host::setDev(self::$dev);
         Utils::prepareDataPaths();
         Cache::init(); // force cache reset on first request every day, inhibit cache in debug mode
 

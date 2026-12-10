@@ -14,6 +14,17 @@
 require_once __DIR__ . '/vendor/autoload.php';
 
 use PgFactory\PageFactory\PageFactory as PageFactory;
+use PgFactory\PageFactory\Macros;
+use PgFactory\PageFactory\TransVars;
+use PgFactory\MarkdownPlus\Host;
+
+// Provide MarkdownPlus with PageFactory's services. The closures are evaluated when MarkdownPlus needs them,
+// so they see PageFactory's current state (language, override page). Dev mode is set in PageFactory::__construct().
+Host::setTranslator(fn(string $key, string $default) =>
+    PageFactory::$lang ? ((string)TransVars::getVariable($key, $default) ?: $default) : $default);
+Host::setMacroHandler(fn(string $macroName, string $argStr) =>
+    Macros::exists($macroName) ? Macros::execute($macroName, $argStr) : false);
+Host::setPageResolver(fn() => $GLOBALS['pfyOverridePage'] ?? null);
 
 if (!defined('PFY_PAGE_META_FILE_BASENAME')) {
     define('PFY_PAGE_META_FILE_BASENAME', 'z');
