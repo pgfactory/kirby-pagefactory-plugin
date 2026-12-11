@@ -941,8 +941,11 @@ EOT;
             return '';
         }
         if (!str_contains($path, '../')) {
-            // just apply tailing slash:
-            return rtrim($path, '/') . '/';
+            if (!str_contains(basename($path), '.')) {
+                // apply tailing slash unless it looks like a file:
+                $path = rtrim($path, '/') . '/';
+            }
+            return $path;
         }
 
         $isAbsolute = str_starts_with($path, '/');
