@@ -2561,7 +2561,7 @@ function var_r($var, string $varName = '', bool $flat = false, bool $toHtml = fa
         $out = "$varName$var";
 
     } else {
-        if (is_object($var) && is_a($var, '\PgFactory\PageFactory\DataStore')) {
+        if (is_object($var) && is_a($var, '\PgFactory\DataManager\DataManager')) {
             $var = removeSelfReferences($var);
         }
 
@@ -2580,7 +2580,7 @@ function var_r($var, string $varName = '', bool $flat = false, bool $toHtml = fa
         }
     }
     if ($toHtml) {
-        $out = str_replace('=>', '\=>', $out);
+//        $out = str_replace('=>', '\=>', $out);
         $out = "<div><pre>$out\n</pre></div>\n";
     }
     return $out;
@@ -2589,7 +2589,7 @@ function var_r($var, string $varName = '', bool $flat = false, bool $toHtml = fa
 
  /**
   * (Experimental) Removes refernce to self in a data structure.
-  * Possibly used in DataStore
+  * Possibly used in DataManager
   * @param mixed $var
   * @param mixed $thisClass
   * @return mixed
