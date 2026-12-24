@@ -557,13 +557,15 @@ EOT;
         if (PFY_BASE_OFFSET) {
             if (file_exists($htaccessFile)) {
                 mylog("Installation Check: BASE_OFFSET active -> renaming '.htaccess' to '#.htaccess'");
-                @rename($htaccessFile, $htaccessDisabledFile);
+                copy($htaccessFile, $htaccessDisabledFile);
+                unlink($htaccessFile);
                 reloadAgent(PFY_PAGE_URL);
             }
         } elseif (!file_exists($htaccessFile)) {
             if (file_exists($htaccessDisabledFile)) {
                 mylog("Installation Check: BASE_OFFSET inactive -> renaming '#.htaccess' to '.htaccess'");
-                @rename($htaccessDisabledFile, $htaccessFile);
+                copy($htaccessDisabledFile, $htaccessFile);
+                unlink($htaccessDisabledFile);
                 reloadAgent(PFY_PAGE_URL);
             } else {
                 exit('Fatal error: file ".htaccess" is missing');
