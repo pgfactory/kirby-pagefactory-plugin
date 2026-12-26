@@ -48,8 +48,21 @@ class Utils
 
     /**
      * @param string $key
+     * @param string|false $overrideKey
+     * @return void
+     */
+    public static function clearSessionVar(string $key, string|false $overrideKey = false): void
+    {
+        $sessKey = self::determineSessionKey($key, $overrideKey);
+        kirby()->session()->clear($sessKey);
+    } // clearSessionVar
+
+
+    /**
+     * @param string $key
      * @param mixed $value
-     * @return mixed
+     * @param string|false $overrideKey
+     * @return void
      */
     public static function setSessionVar(string $key, mixed $value, string|false $overrideKey = false): void
     {
