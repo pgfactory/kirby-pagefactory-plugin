@@ -926,7 +926,7 @@ EOT;
                 '~assets/'      => $appRoot . 'content/assets/',
                 '~config/'      => PageFactory::$customConfigPath, // normally /site/config/
                 '~custom/'      => $appRoot . 'site/custom/',
-                '~cache/'       => $appRoot . 'site/cache/pagefactory/',
+                '~cache/'       => $appRoot . 'site/cache/data/', // must be equal to DataManager\Path::specifiers()
                 '~download/'    => $appRoot . 'download/',
                 '~data/'        => PageFactory::$dataPath,
                 '~pagefactory/' => $appRoot . 'site/plugins/pagefactory/assets/',
